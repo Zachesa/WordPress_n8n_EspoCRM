@@ -1,0 +1,41 @@
+# Docker
+docker-compose.override.yml
+
+# EspoCRM MySQL данные
+espocrm/mysql_data/
+espocrm/mysql_data/*
+
+# EspoCRM данные приложения (если используете локальные папки)
+espocrm/data/
+espocrm/logs/
+
+# WordPress MySQL данные
+mysql_data/
+mysql/data/mysql.sock
+
+# WordPress данные
+wordpress/uploads/
+wordpress/plugins/
+
+# n8n данные
+n8n/data/
+
+# MailHog (если есть)
+mailhog_data/
+
+# Системные файлы
+.DS_Store
+Thumbs.db
+
+# IDE файлы
+.vscode/
+.idea/
+*.swp
+
+# Логи
+*.log
+
+# Временные файлы
+tmp/
+temp/
+EOF

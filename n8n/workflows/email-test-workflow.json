@@ -1,0 +1,62 @@
+{
+    "name": "Test Email Notification",
+    "nodes": [
+      {
+        "parameters": {
+          "path": "test-email-webhook",
+          "responseMode": "responseNode"
+        },
+        "id": "1a2b3c4d-5e6f-7g8h-9i0j-1k2l3m4n5o6p",
+        "name": "Test Webhook",
+        "type": "n8n-nodes-base.webhook",
+        "typeVersion": 1,
+        "position": [240, 300]
+      },
+      {
+        "parameters": {
+          "subject": "Test Email from n8n",
+          "text": "Hello from n8n!\n\nThis is a test email sent via MailHog.\n\nLead Details:\nName: {{ $json.name }}\nEmail: {{ $json.email }}\nStatus: {{ $json.status }}",
+          "toEmail": "manager@test.local"
+        },
+        "id": "2b3c4d5e-6f7g-8h9i-0j1k-2l3m4n5o6p7q",
+        "name": "Send Test Email",
+        "type": "n8n-nodes-base.emailSend",
+        "typeVersion": 1,
+        "position": [500, 300]
+      },
+      {
+        "parameters": {
+          "options": {}
+        },
+        "id": "3c4d5e6f-7g8h-9i0j-1k2l-3m4n5o6p7q8r",
+        "name": "Webhook Response",
+        "type": "n8n-nodes-base.respondToWebhook",
+        "typeVersion": 1,
+        "position": [760, 300]
+      }
+    ],
+    "connections": {
+      "Test Webhook": {
+        "main": [
+          [
+            {
+              "node": "Send Test Email",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Send Test Email": {
+        "main": [
+          [
+            {
+              "node": "Webhook Response",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    }
+  }
